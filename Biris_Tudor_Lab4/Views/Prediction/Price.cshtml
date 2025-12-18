@@ -1,0 +1,56 @@
+﻿@model Biris_Tudor_Lab4.PricePredictionModel.ModelInput
+@{
+    ViewData["Title"] = "Price Prediction";
+}
+
+<h2>Price Prediction</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="Prediction" asp-action="Price" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Passenger_count" class="control-label"></label>
+                <input asp-for="Passenger_count" type="number" class="form-control" />
+                <span asp-validation-for="Passenger_count" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Trip_time_in_secs" class="control-label"></label>
+                <input asp-for="Trip_time_in_secs" class="form-control" />
+                <span asp-validation-for="Trip_time_in_secs" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Trip_distance" class="control-label"></label>
+                <input asp-for="Trip_distance" class="form-control" />
+                <span asp-validation-for="Trip_distance" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Payment_type" class="control-label"></label>
+                <select asp-for="Payment_type" class="form-control">
+                    <option value="CSH">Cash</option>
+                    <option value="CRD">Credit</option>
+                </select>
+                <span asp-validation-for="Payment_type" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Predict Price" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-6 offset-md-2">
+        @if (ViewBag.Price != null)
+        {
+            <div class="card bg-light p-4">
+                <h1 class="text-success">Result</h1>
+                <hr />
+                <h3>Estimated Fare Price: <strong>$@ViewBag.Price</strong></h3>
+            </div>
+        }
+    </div>
+</div>
