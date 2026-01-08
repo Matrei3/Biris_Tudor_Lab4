@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Recomandare film";
+}
+
+<h2>Recomandare film</h2>
+
+<form asp-action="Recommend" method="post">
+    <div>
+        <label for="userId">ID Utilizator:</label>
+        <input type="number" name="userId" id="userId" required />
+    </div>
+    <div>
+        <label for="movieId">ID Film:</label>
+        <input type="number" name="movieId" id="movieId" required />
+    </div>
+    <button type="submit">Recomanda</button>
+</form>
+
+@if (ViewBag.Score != null)
+{
+    <div>
+        <p>Scor predictie: <strong>@ViewBag.Score</strong></p>
+        <p>Recomandare: <strong>@ViewBag.Recommendation</strong></p>
+    </div>
+}
